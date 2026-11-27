@@ -35,6 +35,7 @@ La última carga completa alcanzó **2000 usuarios virtuales**, completó **69 8
 | 08 | [Repetir las pruebas y abrir Swagger](docs/08-reproduccion.md) |
 | 09 | [Hallazgos, incidentes y mejoras](docs/09-hallazgos-y-mejoras.md) |
 | 10 | [Guía de exposición](docs/10-guia-exposicion.md) |
+| 11 | [GitHub Actions: automatización y evidencias](docs/11-github-actions.md) |
 | Código | [Backend, pruebas y selección Flutter](implementacion/README.md) |
 | API | [OpenAPI](api/openapi.json) y [colección Postman](api/MotoYa-Sprint02.postman_collection.json) |
 | Cobertura | [Reporte HTML](recursos/cobertura/index.html) y [resumen JSON](evidencias/cobertura-resumen.json) |
@@ -55,6 +56,6 @@ La última carga completa alcanzó **2000 usuarios virtuales**, completó **69 8
 
 Las pruebas usan emuladores locales de Firebase y un proveedor de rutas fijo para integración. k6 monta la función HTTP exportada en un proceso Express local y consulta ofertas con cuentas distintas. No se mide el autoescalado de Cloud Functions, disponibilidad mensual, GPS bajo carga ni el recorrido completo en producción.
 
-El código backend y sus pruebas se incluyen para revisión y reproducción. La selección Flutter no es un proyecto móvil independiente. No se publica un APK nuevo ni se afirma una ejecución de GitHub Actions.
+El código backend y sus pruebas se incluyen para revisión y reproducción. La selección Flutter no es un proyecto móvil independiente. No se publica un APK nuevo. GitHub Actions automatiza las verificaciones del backend; su estado y evidencias se consultan en [la guía de Actions](docs/11-github-actions.md).
 
 GitHub permite leer Markdown, ver PNG y descargar PDF. Para usar Swagger o los reportes HTML se descarga la carpeta; las pruebas en vivo requieren iniciar los servicios como explica la guía.
