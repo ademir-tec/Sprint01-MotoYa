@@ -1,0 +1,84 @@
+
+> test
+> npm run build && node --test lib/test/unit/*.test.js
+
+
+> build
+> tsc
+
+TAP version 13
+# Subtest: names drivers see (RN-75)
+ok 1 - names drivers see (RN-75)
+  ---
+  duration_ms: 2.095868
+  type: 'test'
+  ...
+# Subtest: unique aliases (RN-75)
+ok 2 - unique aliases (RN-75)
+  ---
+  duration_ms: 0.284019
+  type: 'test'
+  ...
+# Subtest: avatars come from the MotoYa catalog (RN-73)
+ok 3 - avatars come from the MotoYa catalog (RN-73)
+  ---
+  duration_ms: 0.217745
+  type: 'test'
+  ...
+# Subtest: the passenger hears when the motorbike arrives and when the trip ends
+ok 4 - the passenger hears when the motorbike arrives and when the trip ends
+  ---
+  duration_ms: 0.989065
+  type: 'test'
+  ...
+# Subtest: the passenger hears when the driver cancels or leaves
+ok 5 - the passenger hears when the driver cancels or leaves
+  ---
+  duration_ms: 0.175108
+  type: 'test'
+  ...
+# Subtest: what the driver writes reaches the passenger
+ok 6 - what the driver writes reaches the passenger
+  ---
+  duration_ms: 0.710024
+  type: 'test'
+  ...
+# Subtest: other changes stay silent
+ok 7 - other changes stay silent
+  ---
+  duration_ms: 0.189744
+  type: 'test'
+  ...
+# Subtest: codes match the RFC 6238 test values
+ok 8 - codes match the RFC 6238 test values
+  ---
+  duration_ms: 2.88558
+  type: 'test'
+  ...
+# Subtest: base32 round trip, as authenticator apps read it
+ok 9 - base32 round trip, as authenticator apps read it
+  ---
+  duration_ms: 0.790794
+  type: 'test'
+  ...
+# Subtest: a code is accepted one step before or after, never further
+ok 10 - a code is accepted one step before or after, never further
+  ---
+  duration_ms: 1.005828
+  type: 'test'
+  ...
+# Subtest: the QR link names MotoYa and the account
+ok 11 - the QR link names MotoYa and the account
+  ---
+  duration_ms: 0.368667
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 366.773218
