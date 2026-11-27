@@ -15,7 +15,7 @@ En este sprint implementé y evalué el recorrido de cotización, solicitud, ofe
 | Jest y cobertura | 62 pruebas en cinco suites; cobertura del conjunto seleccionado | [Resultados](07-resultados.md) y JSON |
 | Escenarios de calidad | Seguridad, integridad, concurrencia, resiliencia y rendimiento | [Matriz](06-atributos-calidad.md) |
 | Carga hasta 2000 usuarios | Cuentas distintas y consultas de ofertas propias | Resumen, log, entorno y gráfico de k6 |
-| CI/CD recomendado | Flujo de verificación diseñado en el proyecto original | [Alcance del CI](09-hallazgos-y-mejoras.md); no se afirma una ejecución de Actions |
+| CI/CD recomendado | Workflow de backend en este repositorio | [Configuración y resultados de CI](11-github-actions.md) |
 
 ## Contenido del código
 
