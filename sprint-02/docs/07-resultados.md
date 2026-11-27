@@ -16,7 +16,7 @@ Fecha de la carga principal: **27/11/2026 a las 13:26, hora de Lima**. Los resul
 | k6 pequeño | 10 usuarios, código 0 | [JSON](../evidencias/k6/k6-smoke-10.json) |
 | k6 principal | 2000 usuarios máximos; código 99 | [JSON](../evidencias/k6/k6-2000.json) |
 
-Los resultados históricos de Flutter y del control de arquitectura se identifican como tales; las evidencias crudas publicadas corresponden principalmente al backend, Postman y k6. GitHub Actions no se presenta como ejecutado.
+Los resultados históricos de Flutter y del control de arquitectura se identifican como tales; las evidencias crudas publicadas corresponden principalmente al backend, Postman y k6. La primera ejecución de [GitHub Actions](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/46060101716) terminó correctamente; sus registros se conservan por separado. La carga k6 no se ejecutó en ese workflow automático.
 
 ## Cobertura del backend seleccionado
 
@@ -72,3 +72,7 @@ El flujo funcional y los controles evaluados respondieron como se esperaba en la
 ## Comprobación de la copia publicada
 
 La carpeta independiente se instaló con `npm ci` y se verificó nuevamente: compilación TypeScript, 62 pruebas Jest, 11 unitarias previas y cuatro de integración aprobadas. El resultado de esta comprobación está [registrado por separado](../evidencias/reproduccion/verificacion.json), junto con [sus tiempos HTTP](../evidencias/reproduccion/integracion-http.json). No sustituye la carga k6 ni sus fechas.
+
+## Verificación automatizada en GitHub Actions
+
+La ejecución [46060101716](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/46060101716) terminó en **success** con Node 22 y Java 21: compilación, 62 pruebas Jest, 11 unitarias y cuatro de integración aprobadas. Las [evidencias de CI](../evidencias/github-actions/) provienen del artefacto generado por GitHub. El trabajo opcional de k6 aparece omitido; los 2000 usuarios y el p95 de 1,91 s corresponden a la laptop y conservan su propia fecha.
