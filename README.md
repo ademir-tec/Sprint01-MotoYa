@@ -85,7 +85,7 @@ Esta documentación define el comportamiento y las decisiones del sistema. Sus m
 
 ## Diagrama general de MotoYa
 
-![Estilo cliente-servidor de MotoYa](img/estilo-cliente-servidor-motoya.png)
+![Estilo cliente-servidor de MotoYa](img/estilo-cliente-servidor-en-capas.png)
 
 El backend calcula el recorrido, la distancia y la tarifa. App y panel usan identidad y accesos a datos sujetos a permisos. Las operaciones financieras y los cambios críticos de estado pertenecen al servidor.
 
