@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-27T14:46:53.808317-05:00",
+  "environment": "Copia publicable: backend en implementacion/functions, Node 24.21.0 y JDK 24, emuladores demo-motoya",
+  "typescript": "build completed",
+  "jest": {
+    "suitesPassed": 5,
+    "testsPassed": 62,
+    "failed": 0
+  },
+  "previousNodeUnitTests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "integration": {
+    "passed": 4,
+    "failed": 0
+  },
+  "changesForReproduction": [
+    "Patrón de descubrimiento Jest compatible con rutas Windows",
+    "OWNER_EMAIL ficticio generado solo si no existe configuración local",
+    "Teléfonos de ejemplos anonimizados"
+  ],
+  "note": "No se repitió la carga k6 durante esta comprobación. Los resultados k6 publicados corresponden a la ejecución fechada en evidencias/k6."
+}
