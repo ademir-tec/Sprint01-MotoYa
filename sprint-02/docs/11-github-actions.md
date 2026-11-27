@@ -35,6 +35,21 @@ Los umbrales se mantienen: p95 menor que 1500 ms, errores HTTP menores que 1 % y
 
 Un resultado del runner de GitHub es una medición diferente de la laptop: se conserva por separado y no reemplaza automáticamente los archivos históricos publicados en `sprint-02/evidencias`. No implica medir el autoescalado de Cloud Functions, porque siguen usándose servicios locales dentro del runner.
 
-## Estado de la primera ejecución
+## Primera ejecución comprobada
 
-Workflow publicado; la comprobación de su primera ejecución se documenta después de obtener el resultado real en GitHub. La configuración por sí sola no se presenta como una ejecución aprobada.
+**Resultado: SUCCESS.** [Abrir la ejecución real](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/46060101716).
+
+| Verificación en GitHub | Resultado |
+| --- | --- |
+| Entorno | Ubuntu, Node.js 22, Java 21 |
+| TypeScript | Compilación completada |
+| Jest | 62 pruebas aprobadas en cinco suites |
+| Unitarias previas | 11 aprobadas, cero fallidas |
+| Integración Firebase | Cuatro aprobadas, cero fallidas; incluye concurrencia |
+| Cobertura de líneas del conjunto seleccionado | 75.19 % |
+| Artefacto | `sprint02-backend-46060101716` generado |
+| k6 en esta ejecución | Omitido: requiere la opción manual |
+
+Las [evidencias descargadas de Actions](../evidencias/github-actions/) incluyen los logs, cobertura y mediciones HTTP. [Metadata de la ejecución](../evidencias/github-actions/ejecucion.json) conserva su URL, SHA y estado. No se confunden con los resultados locales de la carga k6.
+
+El artefacto de GitHub se conserva 30 días; la copia de evidencias añadida al repositorio mantiene los registros seleccionados para consultar la entrega después.
