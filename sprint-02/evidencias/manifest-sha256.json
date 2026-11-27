@@ -2,6 +2,13 @@
   "algorithm": "SHA-256",
   "files": {
     "evidencias/cobertura-resumen.json": "5451f05c3fe76a4e447a18c36f2a61b8f9b7e8c24a80b738e65d1265336f6509",
+    "evidencias/github-actions/cobertura-resumen.json": "5451f05c3fe76a4e447a18c36f2a61b8f9b7e8c24a80b738e65d1265336f6509",
+    "evidencias/github-actions/coverage-summary.json": "98e41e0f649afa46e3cd78869cf06279d25b190516c75be9144aefcc7fabf9cd",
+    "evidencias/github-actions/ejecucion.json": "32f01f69ae56da7a8719cf5613f4b7e4549417e016b21d4981846cd40d4e99a8",
+    "evidencias/github-actions/integracion-http.json": "03270d74c476ba0523d28c2f70012ec4bad610cd20089f3cdaa487214e1b55b6",
+    "evidencias/github-actions/integracion.log": "1c598f7b732799ef250e48aaf52c8ea232214d25645eafedcbb12916d3f23caf",
+    "evidencias/github-actions/jest.log": "3cce3ba58a3af951ac0ebfd2a22570e11db9b207a8ac0a665464f27a4a110282",
+    "evidencias/github-actions/unitarias.log": "afae9375ebd3d4ecfd495b0907c73882104cc8326e2b9d7c05d1b4ee7e7a18ed",
     "evidencias/incidentes/carga-interrumpida-memoria.json": "cc3023dacaee8f90b72a9baec3e9ed5183d664f10d582faf9469e2d25269972d",
     "evidencias/integracion-http.json": "79e4e8b651fa94d8204f8900245122840efa9235885a4a37dc97f10507eeeb20",
     "evidencias/integracion.log": "060c6200372f3dc2d5d7b4ebfa9e22776f3ebc1e94ce2820b32f87bbc375af37",
@@ -13,7 +20,7 @@
     "evidencias/k6/k6-smoke-10.log": "4e9b0eadea2b81afaf049cc1891e3ba23818bd67e6cd2a5d5bb12f4e044af5b5",
     "evidencias/postman/postman-resumen.json": "70ca7909583dd3b1a2fa8d4be3b4ec43c338fc0da1f17c3a6551e9824e44a0e6",
     "evidencias/postman/Postman-Sprint02.postman_test_run.json": "a9d4d0d7508beadaa7447435f5205ff68e0e3f57972f9cac44d4e82564e439ef",
-    "evidencias/README.md": "03d4dd92e9be5d08279ed4a30f1b2abe6ab9e8b164536e50d6e12a563b31b5ab",
+    "evidencias/README.md": "378f63ac85a9688c628f6812182019f62569afd07a356adc6de33afb59ca8c17",
     "evidencias/reproduccion/integracion-http.json": "2e57de2b763f3fd2f1e5174de7d3016cf9edf31de08133def96124b8f0c62c2b",
     "evidencias/reproduccion/verificacion.json": "71e2aa85bf571d7dfb5b1e1104953ffde329d5bb5c26d9288b2bd9a400b23784"
   }
