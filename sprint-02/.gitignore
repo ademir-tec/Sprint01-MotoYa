@@ -7,3 +7,5 @@ implementacion/functions/lib/
 **/secrets*.json
 **/*-debug.log
 implementacion/docs/sprint-02/evidencias/
+
+**/.ci-logs/
