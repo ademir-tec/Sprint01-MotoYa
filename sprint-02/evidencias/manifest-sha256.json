@@ -1,0 +1,20 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "evidencias/cobertura-resumen.json": "5451f05c3fe76a4e447a18c36f2a61b8f9b7e8c24a80b738e65d1265336f6509",
+    "evidencias/incidentes/carga-interrumpida-memoria.json": "cc3023dacaee8f90b72a9baec3e9ed5183d664f10d582faf9469e2d25269972d",
+    "evidencias/integracion-http.json": "79e4e8b651fa94d8204f8900245122840efa9235885a4a37dc97f10507eeeb20",
+    "evidencias/integracion.log": "060c6200372f3dc2d5d7b4ebfa9e22776f3ebc1e94ce2820b32f87bbc375af37",
+    "evidencias/jest.log": "7f85880ed6f0cae02829e8a0b9b28ff0482292cca67a06c745009705debd8619",
+    "evidencias/k6/k6-2000.json": "d6f4777a1aa7fe5fddfab222a0b06b85f187bd2746fbb939e5e973789f38af69",
+    "evidencias/k6/k6-2000.log": "61c5fbcf832b8ab01ede38d5b5b786f83419282fe968fc1becdf81e3a3afd875",
+    "evidencias/k6/k6-entorno.json": "47c6321cc59076bbb40733c727fc509f72130e1748f2b549c1efa3cb5186e465",
+    "evidencias/k6/k6-smoke-10.json": "c384cfed75dd5dd6832347299c7cfffb07cdfe1cf970436e80cde93c6ecbbacb",
+    "evidencias/k6/k6-smoke-10.log": "4e9b0eadea2b81afaf049cc1891e3ba23818bd67e6cd2a5d5bb12f4e044af5b5",
+    "evidencias/postman/postman-resumen.json": "70ca7909583dd3b1a2fa8d4be3b4ec43c338fc0da1f17c3a6551e9824e44a0e6",
+    "evidencias/postman/Postman-Sprint02.postman_test_run.json": "a9d4d0d7508beadaa7447435f5205ff68e0e3f57972f9cac44d4e82564e439ef",
+    "evidencias/README.md": "03d4dd92e9be5d08279ed4a30f1b2abe6ab9e8b164536e50d6e12a563b31b5ab",
+    "evidencias/reproduccion/integracion-http.json": "2e57de2b763f3fd2f1e5174de7d3016cf9edf31de08133def96124b8f0c62c2b",
+    "evidencias/reproduccion/verificacion.json": "71e2aa85bf571d7dfb5b1e1104953ffde329d5bb5c26d9288b2bd9a400b23784"
+  }
+}
