@@ -23,7 +23,7 @@ Estas acciones son propuestas de mejora, no optimizaciones ya ejecutadas ni una 
 
 ## Estado de CI/CD
 
-El proyecto de desarrollo tiene un workflow de GitHub Actions preparado para compilación, pruebas y artefactos. No hay una ejecución de Actions publicada como evidencia de esta entrega. Los resultados aquí incluidos se obtuvieron localmente. No se instala un workflow activo en este repositorio académico ni se afirma un despliegue automatizado.
+Se incorporó un workflow activo en este repositorio académico para ejecutar Jest, cobertura, pruebas unitarias e integración con emuladores. La carga k6 se solicita manualmente. La configuración no despliega el sistema ni sustituye las mediciones locales publicadas. El resultado real de las ejecuciones se documenta en [GitHub Actions](11-github-actions.md).
 
 ## Otras verificaciones pendientes
 
