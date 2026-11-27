@@ -1,0 +1,244 @@
+{
+  "environment": "Firebase Auth/Firestore/Functions emulators; deterministic local OSRM fixture, not street routing",
+  "recordedAt": "2026-11-27T19:46:06.414Z",
+  "requests": 39,
+  "p50Ms": 66,
+  "p95Ms": 4799.99,
+  "providerCalls": 1,
+  "results": [
+    {
+      "method": "POST",
+      "path": "/api/v1/quotes",
+      "status": 401,
+      "ms": 37.31
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quotes",
+      "status": 401,
+      "ms": 9.2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/quotes",
+      "status": 201,
+      "ms": 579.97
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "status": 404,
+      "ms": 34.52
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "status": 201,
+      "ms": 153.21
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests",
+      "status": 409,
+      "ms": 4413.42
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 88.82
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 126.81
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 111.24
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 622.09
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 4794.13
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 4799.99
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 5261.98
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 55.47
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 70.17
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 85.18
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 524.72
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 526.36
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 51.22
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 53.46
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 54.21
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 64.32
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 66
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 40.48
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 48.24
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 48.64
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 57.07
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 58.12
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 52.35
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 53.64
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 54.27
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 55.17
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 200,
+      "ms": 56.66
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/offers",
+      "status": 404,
+      "ms": 39.78
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/jc9DZ63Ii5oQs7KmshWu/accept",
+      "status": 200,
+      "ms": 92.57
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/trips/u7N5Rtk61qkx942EnZlv/arrived",
+      "status": 200,
+      "ms": 90.75
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/trips/u7N5Rtk61qkx942EnZlv/start",
+      "status": 200,
+      "ms": 80.34
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/trips/u7N5Rtk61qkx942EnZlv/finish",
+      "status": 200,
+      "ms": 95.74
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/trips/u7N5Rtk61qkx942EnZlv/finish",
+      "status": 409,
+      "ms": 113.27
+    }
+  ]
+}
