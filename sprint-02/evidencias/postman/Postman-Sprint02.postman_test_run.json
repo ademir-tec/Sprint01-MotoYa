@@ -1,0 +1,585 @@
+{
+	"id": "008db8f7-9518-4c60-8dda-4afecda97d6f",
+	"name": "MotoYa · Sprint 02 · Pruebas en vivo",
+	"timestamp": "2026-11-27T17:38:17.776Z",
+	"collection_id": "50087353-40bc0c22-476c-4e20-8d6e-5d7ee097949a",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 23,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-11-27T17:38:14.250Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "53a706f2-e1d7-4a84-84e3-5380d235a2f5",
+			"name": "00 · Preparar sesión y reiniciar datos",
+			"url": "http://127.0.0.1:8876/demo/reset",
+			"time": 175,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				175
+			],
+			"allTests": [
+				{
+					"HTTP 200": true
+				}
+			]
+		},
+		{
+			"id": "ecc5181f-fba4-4833-943e-37dfc14a28fe",
+			"name": "01 · Rechazar petición sin sesión",
+			"url": "http://127.0.0.1:8876/api/v1/quotes",
+			"time": 4,
+			"responseCode": {
+				"code": 401,
+				"name": "Unauthorized"
+			},
+			"tests": {
+				"HTTP 401": true
+			},
+			"testPassFailCounts": {
+				"HTTP 401": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				4
+			],
+			"allTests": [
+				{
+					"HTTP 401": true
+				}
+			]
+		},
+		{
+			"id": "d2aa0ebb-47b0-4c4b-a315-c962758ebb9f",
+			"name": "02 · Cotizar con distancia del servidor",
+			"url": "http://127.0.0.1:8876/api/v1/quotes",
+			"time": 139,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Distancia del proveedor: 2.1 km": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Distancia del proveedor: 2.1 km": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				139
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Distancia del proveedor: 2.1 km": true
+				}
+			]
+		},
+		{
+			"id": "91c3249e-82ec-4805-843d-27bc09b058cf",
+			"name": "03 · Cotizar otra vez la misma ruta: caché",
+			"url": "http://127.0.0.1:8876/api/v1/quotes",
+			"time": 85,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				85
+			],
+			"allTests": [
+				{
+					"HTTP 201": true
+				}
+			]
+		},
+		{
+			"id": "da3be3e8-b5ad-487a-a18c-94b0956c0827",
+			"name": "04 · Consultar llamadas al proveedor y saldo",
+			"url": "http://127.0.0.1:8876/demo/status",
+			"time": 20,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"HTTP 200": true
+				}
+			]
+		},
+		{
+			"id": "a9ae5003-9068-4041-b6a8-77f022195320",
+			"name": "05 · Solicitar moto con quoteId",
+			"url": "http://127.0.0.1:8876/api/v1/requests",
+			"time": 124,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				124
+			],
+			"allTests": [
+				{
+					"HTTP 201": true
+				}
+			]
+		},
+		{
+			"id": "7e64a9e7-b7ac-4d00-8116-7f273fbdef45",
+			"name": "06 · Rechazar cotización ya utilizada",
+			"url": "http://127.0.0.1:8876/api/v1/requests",
+			"time": 20,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"HTTP 409": true
+			},
+			"testPassFailCounts": {
+				"HTTP 409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				20
+			],
+			"allTests": [
+				{
+					"HTTP 409": true
+				}
+			]
+		},
+		{
+			"id": "add1f15d-1224-454d-8e8b-5740268ebc73",
+			"name": "07 · Conductor responde a la solicitud",
+			"url": "http://127.0.0.1:8876/api/v1/requests/rCiWVMdSRN73Yo07prar/offers",
+			"time": 79,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				79
+			],
+			"allTests": [
+				{
+					"HTTP 200": true
+				}
+			]
+		},
+		{
+			"id": "4476608f-266f-46e9-b716-5c8f96965b36",
+			"name": "08 · Pasajero consulta sus ofertas",
+			"url": "http://127.0.0.1:8876/api/v1/requests/rCiWVMdSRN73Yo07prar/offers",
+			"time": 54,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Una oferta disponible": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Una oferta disponible": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				54
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Una oferta disponible": true
+				}
+			]
+		},
+		{
+			"id": "cc74b1a9-41b6-4312-9ba3-5edc93d748fa",
+			"name": "09 · Pasajero elige conductor y recibe PIN",
+			"url": "http://127.0.0.1:8876/api/v1/requests/rCiWVMdSRN73Yo07prar/accept",
+			"time": 89,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				89
+			],
+			"allTests": [
+				{
+					"HTTP 200": true
+				}
+			]
+		},
+		{
+			"id": "30cb9ee1-c40d-413a-a8e1-f3c6c703d6ea",
+			"name": "10 · Pasajero no puede marcar llegada del conductor",
+			"url": "http://127.0.0.1:8876/api/v1/trips/yhS2XropCy2GsnXsm7e8/arrived",
+			"time": 46,
+			"responseCode": {
+				"code": 404,
+				"name": "Not Found"
+			},
+			"tests": {
+				"HTTP 404": true
+			},
+			"testPassFailCounts": {
+				"HTTP 404": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				46
+			],
+			"allTests": [
+				{
+					"HTTP 404": true
+				}
+			]
+		},
+		{
+			"id": "d9ba3ce0-1ed1-4c21-b847-28fa07060631",
+			"name": "11 · Conductor marca llegada",
+			"url": "http://127.0.0.1:8876/api/v1/trips/yhS2XropCy2GsnXsm7e8/arrived",
+			"time": 45,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				45
+			],
+			"allTests": [
+				{
+					"HTTP 200": true
+				}
+			]
+		},
+		{
+			"id": "3d96c64b-69ba-43dc-8709-5ea9d4cf028d",
+			"name": "12 · PIN incorrecto: no inicia el viaje",
+			"url": "http://127.0.0.1:8876/api/v1/trips/yhS2XropCy2GsnXsm7e8/start",
+			"time": 75,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"PIN rechazado": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"PIN rechazado": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				75
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"PIN rechazado": true
+				}
+			]
+		},
+		{
+			"id": "b0dd1876-0349-4341-87e8-790e53e1008e",
+			"name": "13 · PIN correcto: iniciar viaje",
+			"url": "http://127.0.0.1:8876/api/v1/trips/yhS2XropCy2GsnXsm7e8/start",
+			"time": 67,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Viaje iniciado": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Viaje iniciado": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				67
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Viaje iniciado": true
+				}
+			]
+		},
+		{
+			"id": "da58ee99-0b32-4f39-aca3-6e7eca63aa89",
+			"name": "14 · Finalizar y descontar comisión",
+			"url": "http://127.0.0.1:8876/api/v1/trips/yhS2XropCy2GsnXsm7e8/finish",
+			"time": 102,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Comisión y saldo": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Comisión y saldo": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				102
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Comisión y saldo": true
+				}
+			]
+		},
+		{
+			"id": "bdcb0dc7-aa8d-4705-8e85-70ff803ec01d",
+			"name": "15 · Segundo cierre rechazado: evita doble descuento",
+			"url": "http://127.0.0.1:8876/api/v1/trips/yhS2XropCy2GsnXsm7e8/finish",
+			"time": 69,
+			"responseCode": {
+				"code": 409,
+				"name": "Conflict"
+			},
+			"tests": {
+				"HTTP 409": true
+			},
+			"testPassFailCounts": {
+				"HTTP 409": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				69
+			],
+			"allTests": [
+				{
+					"HTTP 409": true
+				}
+			]
+		},
+		{
+			"id": "da9312dd-921c-4d43-bee0-2ef0b704ce1a",
+			"name": "16 · Confirmar saldo final: 9.30",
+			"url": "http://127.0.0.1:8876/demo/status",
+			"time": 16,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Sin descuento duplicado": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Sin descuento duplicado": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				16
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Sin descuento duplicado": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1209,
+	"collection": {
+		"requests": [
+			{
+				"id": "53a706f2-e1d7-4a84-84e3-5380d235a2f5",
+				"method": "POST"
+			},
+			{
+				"id": "ecc5181f-fba4-4833-943e-37dfc14a28fe",
+				"method": "POST"
+			},
+			{
+				"id": "d2aa0ebb-47b0-4c4b-a315-c962758ebb9f",
+				"method": "POST"
+			},
+			{
+				"id": "91c3249e-82ec-4805-843d-27bc09b058cf",
+				"method": "POST"
+			},
+			{
+				"id": "da3be3e8-b5ad-487a-a18c-94b0956c0827",
+				"method": "GET"
+			},
+			{
+				"id": "a9ae5003-9068-4041-b6a8-77f022195320",
+				"method": "POST"
+			},
+			{
+				"id": "7e64a9e7-b7ac-4d00-8116-7f273fbdef45",
+				"method": "POST"
+			},
+			{
+				"id": "add1f15d-1224-454d-8e8b-5740268ebc73",
+				"method": "POST"
+			},
+			{
+				"id": "4476608f-266f-46e9-b716-5c8f96965b36",
+				"method": "GET"
+			},
+			{
+				"id": "cc74b1a9-41b6-4312-9ba3-5edc93d748fa",
+				"method": "POST"
+			},
+			{
+				"id": "30cb9ee1-c40d-413a-a8e1-f3c6c703d6ea",
+				"method": "POST"
+			},
+			{
+				"id": "d9ba3ce0-1ed1-4c21-b847-28fa07060631",
+				"method": "POST"
+			},
+			{
+				"id": "3d96c64b-69ba-43dc-8709-5ea9d4cf028d",
+				"method": "POST"
+			},
+			{
+				"id": "b0dd1876-0349-4341-87e8-790e53e1008e",
+				"method": "POST"
+			},
+			{
+				"id": "da58ee99-0b32-4f39-aca3-6e7eca63aa89",
+				"method": "POST"
+			},
+			{
+				"id": "bdcb0dc7-aa8d-4705-8e85-70ff803ec01d",
+				"method": "POST"
+			},
+			{
+				"id": "da9312dd-921c-4d43-bee0-2ef0b704ce1a",
+				"method": "GET"
+			}
+		]
+	}
+}
