@@ -14,6 +14,7 @@ Los JSON son datos de las ejecuciones, no resultados inventados a partir de meta
 | `k6/k6-entorno.json` | Fecha, entorno, memoria, códigos y estado de las ejecuciones |
 | `k6/k6-smoke-10.*` | Comprobación previa con diez usuarios |
 | `reproduccion/` | Comprobación independiente de que la carpeta publicada instala, compila y pasa sus pruebas backend |
+| `github-actions/` | Logs, métricas y estado de la primera ejecución real aprobada en GitHub |
 | `incidentes/` | Intento detenido por memoria; no es la carga completa |
 | `manifest-sha256.json` | Huella de los archivos de evidencia para comprobar su integridad |
 
