@@ -1,0 +1,759 @@
+{
+  "info": {
+    "name": "MotoYa · Sprint 02 · Pruebas en vivo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Solo para el host local de demostración. Ejecutar en orden. Las peticiones guardan tokens e identificadores automáticamente."
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8876",
+      "type": "string"
+    },
+    {
+      "key": "passenger_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "driver_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "driver_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "quote_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "request_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "trip_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pin",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "wrong_pin",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "offer",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pickup_lat",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pickup_lng",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "destination_lat",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "destination_lng",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 · Preparar sesión y reiniciar datos",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/demo/reset",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });",
+              "const data = pm.response.json(); if (!data.local_demo) throw new Error('No es un entorno local');",
+              "Object.keys(data).forEach(function (key) { pm.collectionVariables.set(key, data[key]); });",
+              "['quote_id','request_id','trip_id','pin','wrong_pin','offer'].forEach(function (key) { pm.collectionVariables.set(key, ''); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 · Rechazar petición sin sesión",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/quotes",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pickup\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}},\"name\":\"Plaza Mayor\"},\"destination\":{\"lat\":{{destination_lat}},\"lng\":{{destination_lng}},\"name\":\"Terminal\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { if (pm.response.code !== 401) throw new Error('Se esperaba 401, se obtuvo ' + pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 · Cotizar con distancia del servidor",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/quotes",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passenger_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pickup\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}},\"name\":\"Plaza Mayor\"},\"destination\":{\"lat\":{{destination_lat}},\"lng\":{{destination_lng}},\"name\":\"Terminal\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { if (pm.response.code !== 201) throw new Error('Se esperaba 201, se obtuvo ' + pm.response.code); });",
+              "if (pm.response.code < 300) pm.collectionVariables.set('quote_id', pm.response.json().quoteId);",
+              "if (pm.response.code < 300) pm.collectionVariables.set('offer', pm.response.json().recommended);",
+              "pm.test('Distancia del proveedor: 2.1 km', function () { if (pm.response.json().distanceKm !== 2.1) throw new Error('Distancia incorrecta'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Cotizar otra vez la misma ruta: caché",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/quotes",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passenger_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"pickup\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}},\"name\":\"Plaza Mayor\"},\"destination\":{\"lat\":{{destination_lat}},\"lng\":{{destination_lng}},\"name\":\"Terminal\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { if (pm.response.code !== 201) throw new Error('Se esperaba 201, se obtuvo ' + pm.response.code); });",
+              "if (pm.response.code < 300) pm.collectionVariables.set('quote_id', pm.response.json().quoteId);",
+              "if (pm.response.code < 300) pm.collectionVariables.set('offer', pm.response.json().recommended);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 · Consultar llamadas al proveedor y saldo",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/demo/status",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 · Solicitar moto con quoteId",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/requests",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passenger_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quoteId\":\"{{quote_id}}\",\"offer\":{{offer}},\"payment\":\"cash\",\"pickupName\":\"Plaza Mayor\",\"destinationName\":\"Terminal\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { if (pm.response.code !== 201) throw new Error('Se esperaba 201, se obtuvo ' + pm.response.code); });",
+              "if (pm.response.code < 300) pm.collectionVariables.set('request_id', pm.response.json().requestId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 · Rechazar cotización ya utilizada",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/requests",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passenger_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"quoteId\":\"{{quote_id}}\",\"offer\":{{offer}},\"payment\":\"cash\",\"pickupName\":\"Plaza Mayor\",\"destinationName\":\"Terminal\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { if (pm.response.code !== 409) throw new Error('Se esperaba 409, se obtuvo ' + pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 · Conductor responde a la solicitud",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/requests/{{request_id}}/offers",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}}},\"etaMinutes\":4}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 · Pasajero consulta sus ofertas",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/requests/{{request_id}}/offers",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passenger_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });",
+              "pm.test('Una oferta disponible', function () { if (pm.response.json().offers.length !== 1) throw new Error('Falta la oferta'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 · Pasajero elige conductor y recibe PIN",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/requests/{{request_id}}/accept",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passenger_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"driverId\":\"{{driver_id}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });",
+              "if (pm.response.code < 300) pm.collectionVariables.set('trip_id', pm.response.json().tripId);",
+              "if (pm.response.code < 300) pm.collectionVariables.set('pin', pm.response.json().pin);",
+              "pm.collectionVariables.set('wrong_pin', pm.response.json().pin === '0000' ? '0001' : '0000');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 · Pasajero no puede marcar llegada del conductor",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/trips/{{trip_id}}/arrived",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{passenger_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { if (pm.response.code !== 404) throw new Error('Se esperaba 404, se obtuvo ' + pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 · Conductor marca llegada",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/trips/{{trip_id}}/arrived",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 · PIN incorrecto: no inicia el viaje",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/trips/{{trip_id}}/start",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}}},\"pin\":\"{{wrong_pin}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });",
+              "pm.test('PIN rechazado', function () { if (pm.response.json().result !== 'wrong') throw new Error('Se aceptó un PIN incorrecto'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 · PIN correcto: iniciar viaje",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/trips/{{trip_id}}/start",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\":{\"lat\":{{pickup_lat}},\"lng\":{{pickup_lng}}},\"pin\":\"{{pin}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });",
+              "pm.test('Viaje iniciado', function () { if (pm.response.json().result !== 'started') throw new Error('El viaje no inició'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 · Finalizar y descontar comisión",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/trips/{{trip_id}}/finish",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\":{\"lat\":{{destination_lat}},\"lng\":{{destination_lng}}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });",
+              "pm.test('Comisión y saldo', function () { const data = pm.response.json(); if (data.commission !== 0.7 || data.balance !== 9.3) throw new Error('Resultado financiero inesperado'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 · Segundo cierre rechazado: evita doble descuento",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v1/trips/{{trip_id}}/finish",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{driver_token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"position\":{\"lat\":{{destination_lat}},\"lng\":{{destination_lng}}}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { if (pm.response.code !== 409) throw new Error('Se esperaba 409, se obtuvo ' + pm.response.code); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 · Confirmar saldo final: 9.30",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/demo/status",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { if (pm.response.code !== 200) throw new Error('Se esperaba 200, se obtuvo ' + pm.response.code); });",
+              "pm.test('Sin descuento duplicado', function () { if (pm.response.json().balance !== 9.3) throw new Error('El saldo cambió dos veces'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
