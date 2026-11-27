@@ -1,6 +1,8 @@
 # MotoYa | Sprint 01
 ## Documentación técnica y diseño de la solución
 
+**Entregas:** [Sprint 01: diseño](#índice-del-entregable) · [Sprint 02: implementación, pruebas y resultados](sprint-02/README.md)
+
 **Universidad Nacional de San Cristóbal de Huamanga**  
 Escuela Profesional de Ingeniería de Sistemas
 
