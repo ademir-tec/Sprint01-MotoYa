@@ -1,5 +1,7 @@
 # MotoYa | Sprint 02
 
+[![Pruebas del Sprint 02](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02.yml)
+
 ## Implementación y validación de la arquitectura de software
 
 | Dato | Información |
