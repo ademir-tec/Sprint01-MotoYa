@@ -1,0 +1,9 @@
+**/node_modules/
+implementacion/functions/lib/
+**/coverage/
+**/.codex-work/
+**/.firebase/
+**/.env*
+**/secrets*.json
+**/*-debug.log
+implementacion/docs/sprint-02/evidencias/
