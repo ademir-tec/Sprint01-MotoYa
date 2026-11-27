@@ -1,0 +1,35 @@
+{
+  "runId": 46060101716,
+  "url": "https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/46060101716",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "headSha": "cfb7d4cdedb4e5e2347dccec90e8306259c0e371",
+  "startedAt": "2026-11-27T19:55:52Z",
+  "updatedAt": "2026-11-27T19:57:35Z",
+  "jobs": [
+    {
+      "id": 140712004474,
+      "name": "Backend - Jest, cobertura e integracion",
+      "status": "completed",
+      "conclusion": "success",
+      "active": [],
+      "failed": []
+    },
+    {
+      "id": 140712618280,
+      "name": "k6 - hasta 2000 usuarios (manual)",
+      "status": "completed",
+      "conclusion": "skipped",
+      "active": [],
+      "failed": []
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "sprint02-backend-46060101716",
+      "size": 120609,
+      "expired": false
+    }
+  ]
+}
