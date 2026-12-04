@@ -1,7 +1,16 @@
 name: 06 - Carga k6 - 2000 usuarios
 run-name: '06 - Carga k6 - 2000 usuarios - ${{ github.ref_name }}'
 'on':
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'Niveles 100, 500, 1000 y 2000, o escenario original'
+        required: true
+        default: niveles
+        type: choice
+        options:
+          - niveles
+          - original
 permissions:
   contents: read
 concurrency:
@@ -31,6 +40,8 @@ jobs:
         run: |
           npm ci
           npm install --global firebase-tools@15.31.0
+      - name: Validar interpretación de métricas
+        run: node --test tools/quality/levels-report.test.cjs
       - name: Descargar y verificar k6 2.4.0
         working-directory: '${{ runner.temp }}'
         run: |
@@ -43,6 +54,45 @@ jobs:
           set -o pipefail
           mkdir -p .ci-logs
           npm run test:load 2>&1 | tee .ci-logs/k6.log
+        env:
+          LOAD_PLAN: '${{ inputs.plan }}'
+      - name: Resumen por niveles
+        if: always()
+        run: >-
+          node - <<'NODE'
+
+          const fs=require('node:fs'),path=require('node:path');
+
+          const base='../docs/sprint-02/evidencias';
+
+          const latest=path.join(base,'k6-ultima-ejecucion.json');
+
+          if(!fs.existsSync(latest))process.exit(0);
+
+          const run=JSON.parse(fs.readFileSync(latest,'utf8'));
+
+          const file=path.join(base,run.evidenceDirectory,'k6-niveles.json');
+
+          if(!fs.existsSync(file))process.exit(0);
+
+          const data=JSON.parse(fs.readFileSync(file,'utf8'));
+
+          let md='## Carga por niveles\n\n20 s de subida, 40 s estables y 10 s de bajada por nivel. Se conservan los
+          umbrales globales y del tramo estable.\n\n';
+
+          md+='| Usuarios | Peticiones estables | Errores estables | p95 HTTP estable | p95 total estable | Errores de
+          todas las fases | Resultado |\n| --- | --- | --- | --- | --- | --- | --- |\n';
+
+          for(const x of data.levels)md+=x.complete?'| '+x.users+' | '+x.requests+' | '+x.errorsPercent.toFixed(2)+' % |
+          '+x.p95HttpMs.toFixed(0)+' ms | '+x.p95TotalMs.toFixed(0)+' ms | '+x.allPhaseErrorsPercent.toFixed(2)+' % |
+          '+(x.passed?'Cumple':'No cumple')+' |\n':'| '+x.users+' | Incompleto | - | - | - | - | Revisar |\n';
+
+          md+='\nLos porcentajes de CPU y conexiones son muestras del mismo runner compartido. Las ejecuciones con
+          umbrales incumplidos conservan código 99.\n';
+
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);
+
+          NODE
       - name: Guardar evidencia de carga aunque falle un umbral
         if: always()
         uses: actions/upload-artifact@v4
