@@ -1,0 +1,116 @@
+{
+  "headSha": "107eaa6e8cd86101683ef7829aacbe29e1675d8b",
+  "workflows": [
+    {
+      "name": "01 - Compilacion TypeScript - main",
+      "id": 47271496885,
+      "url": "https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271496885",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-04T05:07:20Z",
+      "jobs": [
+        {
+          "id": 144834920461,
+          "name": "Compilacion TypeScript",
+          "conclusion": "success",
+          "failedSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "sprint02-compilacion-47271496885",
+          "size": 162
+        }
+      ]
+    },
+    {
+      "name": "02 - Jest - reglas del negocio - main",
+      "id": 47271496916,
+      "url": "https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271496916",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-04T05:07:20Z",
+      "jobs": [
+        {
+          "id": 144834920585,
+          "name": "Jest - reglas del negocio",
+          "conclusion": "success",
+          "failedSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "sprint02-jest-47271496916",
+          "size": 326
+        }
+      ]
+    },
+    {
+      "name": "03 - Cobertura del backend - main",
+      "id": 47271496992,
+      "url": "https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271496992",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-04T05:07:20Z",
+      "jobs": [
+        {
+          "id": 144834920582,
+          "name": "Cobertura del backend",
+          "conclusion": "success",
+          "failedSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "sprint02-cobertura-47271496992",
+          "size": 116082
+        }
+      ]
+    },
+    {
+      "name": "04 - Pruebas unitarias previas - main",
+      "id": 47271497038,
+      "url": "https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271497038",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-04T05:07:20Z",
+      "jobs": [
+        {
+          "id": 144834920737,
+          "name": "Pruebas unitarias previas",
+          "conclusion": "success",
+          "failedSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "sprint02-unitarias-47271497038",
+          "size": 742
+        }
+      ]
+    },
+    {
+      "name": "05 - Integracion y concurrencia - main",
+      "id": 47271497070,
+      "url": "https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271497070",
+      "status": "completed",
+      "conclusion": "success",
+      "startedAt": "2026-12-04T05:07:20Z",
+      "jobs": [
+        {
+          "id": 144834920622,
+          "name": "Integracion y concurrencia",
+          "conclusion": "success",
+          "failedSteps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "name": "sprint02-integracion-47271497070",
+          "size": 3811
+        }
+      ]
+    }
+  ],
+  "k6": "Manual, no ejecutado en esta comprobación"
+}
