@@ -1,0 +1,56 @@
+name: 06 - Carga k6 - 2000 usuarios
+run-name: '06 - Carga k6 - 2000 usuarios - ${{ github.ref_name }}'
+'on':
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: 'sprint02-${{ github.workflow }}-${{ github.ref }}'
+  cancel-in-progress: true
+jobs:
+  carga:
+    name: Carga k6 - hasta 2000 usuarios
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: sprint-02/implementacion/functions
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: sprint-02/implementacion/functions/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Instalar dependencias y Firebase CLI
+        run: |
+          npm ci
+          npm install --global firebase-tools@15.31.0
+      - name: Descargar y verificar k6 2.4.0
+        working-directory: '${{ runner.temp }}'
+        run: |
+          curl -fsSLo k6.tar.gz https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz
+          echo '5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87  k6.tar.gz' | sha256sum --check
+          tar -xzf k6.tar.gz
+          echo "K6_BINARY=$PWD/k6-v2.4.0-linux-amd64/k6" >> "$GITHUB_ENV"
+      - name: Ejecutar carga y conservar umbrales
+        run: |
+          set -o pipefail
+          mkdir -p .ci-logs
+          npm run test:load 2>&1 | tee .ci-logs/k6.log
+      - name: Guardar evidencia de carga aunque falle un umbral
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'sprint02-k6-${{ github.run_id }}'
+          retention-days: 30
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            sprint-02/implementacion/functions/.ci-logs/k6.log
+            sprint-02/implementacion/docs/sprint-02/evidencias/
