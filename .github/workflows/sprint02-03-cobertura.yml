@@ -1,0 +1,81 @@
+name: 03 - Cobertura del backend
+run-name: '03 - Cobertura del backend - ${{ github.ref_name }}'
+'on':
+  push:
+    branches:
+      - main
+    paths:
+      - sprint-02/implementacion/**
+      - .github/workflows/sprint02-03-cobertura.yml
+  pull_request:
+    paths:
+      - sprint-02/implementacion/**
+      - .github/workflows/sprint02-03-cobertura.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: 'sprint02-${{ github.workflow }}-${{ github.ref }}'
+  cancel-in-progress: true
+jobs:
+  cobertura:
+    name: Cobertura del backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: sprint-02/implementacion/functions
+        shell: bash
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: sprint-02/implementacion/functions/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Preparar registros
+        run: mkdir -p .ci-logs
+      - name: Cobertura del backend
+        run: |
+          set -o pipefail
+          npm run test:coverage 2>&1 | tee .ci-logs/cobertura.log
+      - name: Publicar resumen de cobertura
+        if: always()
+        run: >
+          node - <<'NODE'
+
+          const fs=require('node:fs');
+
+          const file='coverage/sprint2/coverage-summary.json';
+
+          let md='## MotoYa - Sprint 02\n\nLas pruebas corren en GitHub con Node 22 y Java 21, usando emuladores
+          demo-motoya.\n\n';
+
+          if(fs.existsSync(file)){
+            const total=JSON.parse(fs.readFileSync(file,'utf8')).total;
+            md+='| Cobertura seleccionada | Porcentaje |\n| --- | --- |\n';
+            for(const key of ['lines','statements','functions','branches'])md+=`| ${key} | ${total[key].pct} % |\n`;
+          }
+
+          md+='\nConsulta el estado de cada paso y descarga el artefacto para revisar registros y cobertura. La carga k6
+          solo corre cuando se solicita manualmente.\n';
+
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md);
+
+          NODE
+      - name: Guardar resultados de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'sprint02-cobertura-${{ github.run_id }}'
+          retention-days: 30
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |-
+            sprint-02/implementacion/functions/.ci-logs/
+            sprint-02/implementacion/functions/coverage/sprint2/
+            sprint-02/implementacion/docs/sprint-02/evidencias/
