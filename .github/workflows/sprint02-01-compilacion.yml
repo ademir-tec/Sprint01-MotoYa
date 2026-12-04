@@ -1,0 +1,54 @@
+name: 01 - Compilacion TypeScript
+run-name: '01 - Compilacion TypeScript - ${{ github.ref_name }}'
+'on':
+  push:
+    branches:
+      - main
+    paths:
+      - sprint-02/implementacion/**
+      - .github/workflows/sprint02-01-compilacion.yml
+  pull_request:
+    paths:
+      - sprint-02/implementacion/**
+      - .github/workflows/sprint02-01-compilacion.yml
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: 'sprint02-${{ github.workflow }}-${{ github.ref }}'
+  cancel-in-progress: true
+jobs:
+  compilacion:
+    name: Compilacion TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: sprint-02/implementacion/functions
+        shell: bash
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: sprint-02/implementacion/functions/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Preparar registros
+        run: mkdir -p .ci-logs
+      - name: Compilacion TypeScript
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee .ci-logs/compilacion.log
+      - name: Guardar resultados de compilacion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'sprint02-compilacion-${{ github.run_id }}'
+          retention-days: 30
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: sprint-02/implementacion/functions/.ci-logs/
