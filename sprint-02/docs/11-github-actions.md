@@ -42,6 +42,20 @@ Para k6 se elige directamente **06 - Carga k6 - 2000 usuarios** y se pulsa **Run
 
 Los archivos están en [.github/workflows](../../.github/workflows). La ejecución independiente permite revisar cada prueba sin navegar por un único trabajo agrupado. [Referencia de workflows de GitHub](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
 
+## Ejecuciones separadas comprobadas
+
+Las cinco verificaciones automáticas de esta configuración terminaron en **success**. Cada una tiene una ejecución y un artefacto independiente:
+
+| Prueba | Resultado |
+| --- | --- |
+| [01 - Compilacion TypeScript - main](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271496885) | Aprobada |
+| [02 - Jest - reglas del negocio - main](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271496916) | Aprobada |
+| [03 - Cobertura del backend - main](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271496992) | Aprobada |
+| [04 - Pruebas unitarias previas - main](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271497038) | Aprobada |
+| [05 - Integracion y concurrencia - main](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271497070) | Aprobada |
+
+La carga k6 continúa como workflow manual y no se ejecutó en esta comprobación. Los identificadores, SHA y nombres de los artefactos están en [el registro de ejecuciones separadas](../evidencias/github-actions/ejecuciones-separadas.json).
+
 ## Historial de la configuración anterior
 
 La siguiente evidencia corresponde al workflow original agrupado, del 27 de noviembre. Se conserva como historial y no acredita por sí sola las ejecuciones de los nuevos workflows separados.
