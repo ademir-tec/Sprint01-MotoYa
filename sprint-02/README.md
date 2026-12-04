@@ -7,6 +7,8 @@
 [![Integracion y concurrencia](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-05-integracion.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-05-integracion.yml)
 
 
+[![Carga k6](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-06-carga.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-06-carga.yml)
+
 ## Implementación y validación de la arquitectura de software
 
 | Dato | Información |
@@ -26,7 +28,9 @@ En este sprint llevé a código el recorrido de cotización y viaje, manteniendo
 
 ![Resultado de la carga con k6](recursos/resultado-k6.png)
 
-La última carga completa alcanzó **2000 usuarios virtuales**, completó **69 866 consultas** y registró **0 % de errores HTTP**. El **p95 fue 1,91 segundos**, por encima de la meta de **1,5 segundos**. Por tanto, la meta de latencia **no se cumplió**. La prueba terminó con código 99 y su evidencia se conserva sin presentar el resultado como aprobado.
+La carga local documentada alcanzó **2000 usuarios virtuales**, completó **69 866 consultas** y registró **0 % de errores HTTP**. El **p95 fue 1,91 segundos**, por encima de la meta de **1,5 segundos**. Por tanto, la meta de latencia **no se cumplió**. La prueba terminó con código 99 y su evidencia se conserva sin presentar el resultado como aprobado.
+
+La prueba 6 también cuenta con una [ejecución independiente en GitHub](docs/11-github-actions.md#ejecución-independiente-de-la-carga-k6), con sus propias métricas y entorno.
 
 ## Índice de la entrega
 
