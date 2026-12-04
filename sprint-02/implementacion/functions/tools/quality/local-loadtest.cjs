@@ -3,6 +3,9 @@ const path=require('node:path');
 const {spawn,execFile}=require('node:child_process');
 const {promisify}=require('node:util');
 const os=require('node:os');
+const {performance,monitorEventLoopDelay}=require('node:perf_hooks');
+const {writeReport}=require('./levels-report.cjs');
+const progressive=process.env.LOAD_PLAN==='niveles';
 const {initializeApp}=require('firebase-admin/app');
 const {getAuth}=require('firebase-admin/auth');
 const {getFirestore,Timestamp}=require('firebase-admin/firestore');
@@ -18,25 +21,34 @@ const count=2000;
 const metadata={startedAt:new Date().toISOString(),target:'Local Express host of the exported Firebase HTTP function; real Auth/Firestore emulators, not managed Cloud Functions',accounts:count,cpuCount:os.cpus().length,totalMemoryGB:os.totalmem()/2**30,runs:[]};
 let server;
 async function parallel(items,limit,action){let next=0;await Promise.all(Array.from({length:limit},async()=>{while(next<items.length){const index=next++;await action(items[index],index);}}));}
-async function runK6(name,smoke){
+async function runK6(name,smoke,peak=count){
  const stdout=fs.openSync(path.join(output,name+'.log'),'w');
  const summary=path.join(output,name+'.json');
  const child=spawn(k6,['run','--quiet','--summary-export',summary,path.join(__dirname,'requests.k6.js')],{
-  env:{...process.env,BASE_URL:'http://127.0.0.1:8876',FIXTURES_FILE:path.join(temp,'identities.json'),MAX_VUS:String(smoke?10:count),SMOKE:String(smoke),K6_NO_USAGE_REPORT:'true',K6_NO_COLOR:'true'},
+  env:{...process.env,BASE_URL:'http://127.0.0.1:8876',FIXTURES_FILE:path.join(temp,'identities.json'),MAX_VUS:String(smoke?10:peak),SMOKE:String(smoke),LOAD_PROFILE:progressive&&!smoke?'level':'original',K6_NO_USAGE_REPORT:'true',K6_NO_COLOR:'true'},
   stdio:['ignore',stdout,stdout],windowsHide:true,
  });
  const samples=[];let checking=false;let resourceAbort=false;
+ const loop=monitorEventLoopDelay({resolution:20});loop.enable();
+ let previousCpu=process.cpuUsage(),previousWall=performance.now(),previousHost=os.cpus();
  const monitor=setInterval(async()=>{
   if(checking)return;checking=true;
   try{
    const free=await freeMemoryBytes();
-   samples.push({at:new Date().toISOString(),freeMemoryGB:free/2**30,apiRssMB:process.memoryUsage().rss/2**20});
+   const now=performance.now(),cpu=process.cpuUsage(),host=os.cpus();
+   let idle=0,total=0;
+   host.forEach((core,index)=>{const old=previousHost[index]?.times;if(!old)return;idle+=core.times.idle-old.idle;for(const key of Object.keys(core.times))total+=core.times[key]-old[key];});
+   const apiCpuCorePercent=((cpu.user-previousCpu.user)+(cpu.system-previousCpu.system))/((now-previousWall)*1000)*100;
+   const connections=await new Promise(resolve=>server.getConnections((error,count)=>resolve(error?null:count)));
+   samples.push({at:new Date().toISOString(),freeMemoryGB:free/2**30,apiRssMB:process.memoryUsage().rss/2**20,
+    hostCpuPercent:total?100*(1-idle/total):0,apiCpuCorePercent,connections,eventLoopMaxMs:loop.max/1e6});
+   previousCpu=cpu;previousWall=now;previousHost=host;loop.reset();
    if(!resourceAbort&&free>0&&free<1024**3){resourceAbort=true;child.kill('SIGINT');console.log('Carga detenida: menos de 1 GB libre en el equipo');}
   }catch{}finally{checking=false;}
  },5000);
  const result=await new Promise((resolve,reject)=>{child.on('error',reject);child.on('exit',(code,signal)=>resolve({code,signal}));});
- clearInterval(monitor);fs.closeSync(stdout);
- metadata.runs.push({name,...result,resourceAbort,samples,summaryAvailable:fs.existsSync(summary)});
+ clearInterval(monitor);loop.disable();fs.closeSync(stdout);
+ metadata.runs.push({name,peak:smoke?10:peak,profile:progressive&&!smoke?'level':'original',...result,resourceAbort,samples,summaryAvailable:fs.existsSync(summary)});
  const effectiveCode=resourceAbort?2:(result.code??1);
  const complete=!resourceAbort&&[0,99].includes(result.code);
  const run=metadata.runs[metadata.runs.length-1];
@@ -74,6 +86,18 @@ const identities=[];
  console.log('2.000 cuentas preparadas; API real comprobada en localhost');
  const smoke=await runK6('k6-smoke-10',true);
  if(smoke!==0)throw Error('La prueba pequeña falló; se conserva su evidencia y no se inicia la carga mayor');
+ if(progressive){
+  let exit=0;
+  for(const peak of [100,500,1000,2000]){
+   console.log('Midiendo nivel '+peak+': 20 s subida, 40 s estables y 10 s bajada');
+   const result=await runK6('k6-nivel-'+peak,false,peak);
+   writeReport(output,metadata.runs);
+   if(result!==0&&result!==99){metadata.error='Nivel '+peak+' incompleto, código '+result;process.exitCode=result;return;}
+   if(result===99)exit=99;
+   if(peak!==2000)await new Promise(resolve=>setTimeout(resolve,10000));
+  }
+  process.exitCode=exit;return;
+ }
  console.log('Iniciando carga progresiva hasta 2.000 usuarios virtuales');
  const stress=await runK6('k6-2000',false);
  if(stress===2){metadata.error='Carga interrumpida por RAM insuficiente. Libera memoria y repite; esta ejecución no valida 2000 usuarios.';console.error(metadata.error);process.exitCode=2;return;}
@@ -81,6 +105,7 @@ const identities=[];
  process.exitCode=stress;
 }
 main().catch(error=>{metadata.error=error.message;process.exitCode=1;console.error(error.message);}).finally(async()=>{
+ metadata.loadPlan=progressive?'niveles':'original';
  metadata.finishedAt=new Date().toISOString();fs.mkdirSync(output,{recursive:true});fs.writeFileSync(path.join(output,'k6-entorno.json'),JSON.stringify(metadata,null,2)+'\n');
  fs.writeFileSync(path.join(evidenceRoot,'k6-ultima-ejecucion.json'),JSON.stringify({...metadata,evidenceDirectory:path.relative(evidenceRoot,output)},null,2)+'\n');
  if(metadata.runs.some(run=>run.name==='k6-2000'&&run.complete))fs.copyFileSync(path.join(output,'k6-entorno.json'),path.join(evidenceRoot,'k6-entorno.json'));
