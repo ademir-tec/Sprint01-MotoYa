@@ -76,3 +76,7 @@ La carpeta independiente se instaló con `npm ci` y se verificó nuevamente: com
 ## Verificación automatizada en GitHub Actions
 
 La ejecución [46060101716](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/46060101716) terminó en **success** con Node 22 y Java 21: compilación, 62 pruebas Jest, 11 unitarias y cuatro de integración aprobadas. Las [evidencias de CI](../evidencias/github-actions/) provienen del artefacto generado por GitHub. El trabajo opcional de k6 aparece omitido; los 2000 usuarios y el p95 de 1,91 s corresponden a la laptop y conservan su propia fecha.
+
+## Prueba 6 ejecutada en GitHub
+
+Se ejecutó de forma independiente el workflow manual de carga. Su resultado y métricas se consultan en [GitHub Actions](11-github-actions.md#ejecución-independiente-de-la-carga-k6) y en [los archivos originales](../evidencias/github-actions/k6-47271936832/). No se mezclan con la muestra local del 27 de noviembre.
