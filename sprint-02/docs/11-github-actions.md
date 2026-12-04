@@ -87,6 +87,10 @@ El p95 agrega todas las etapas del escenario; no es una medición aislada del tr
 
 [Ver evidencia de esta ejecución](../evidencias/github-actions/k6-47271936832/). Las métricas locales previas conservan su fecha y no se reemplazan con estos resultados.
 
+## Plan progresivo de 100, 500, 1000 y 2000 usuarios
+
+El workflow 06 permite elegir **niveles** (predeterminado) u **original** al pulsar **Run workflow**. La ejecución progresiva completó los cuatro niveles y conservó un resumen y registros por nivel. Consulta [método y resultados detallados](12-carga-por-niveles.md). En ese ensayo, 100, 500 y 1000 cumplieron; 2000 incumplió las metas de errores y comprobaciones. [Abrir ejecución](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47275705991).
+
 ## Historial de la configuración anterior
 
 La siguiente evidencia corresponde al workflow original agrupado, del 27 de noviembre. Se conserva como historial y no acredita por sí sola las ejecuciones de los nuevos workflows separados.
