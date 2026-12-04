@@ -22,3 +22,31 @@ En **Actions → 06 - Carga k6 - 2000 usuarios → Run workflow**, elegir **nive
 Los artefactos incluyen un JSON y un log por nivel, **k6-niveles.json** como tabla comparable y **k6-entorno.json** con la telemetría. El resumen del workflow muestra la tabla aunque algún umbral falle.
 
 La nueva separación de fases y la duración de cada nivel cambian el método frente a los ensayos anteriores. No se atribuyen diferencias a una optimización del código: el backend no se optimizó para esta medición.
+
+## Resultados de la ejecución por niveles
+
+[Abrir la ejecución real](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47275705991). Los cuatro niveles terminaron; los tres primeros cumplieron y el de 2000 usuarios incumplió las metas de errores y comprobaciones. Por eso el workflow completo terminó con código 99.
+
+![Gráficos por nivel](../recursos/carga-por-niveles.png)
+
+| Usuarios objetivo / observados | Peticiones estables | Errores totales | Errores estables | p95 HTTP estable | p95 total estable | Resultado |
+| --- | --- | --- | --- | --- | --- | --- |
+| 100 / 100 | 3 962 | 0,00 % | 0,00 % | 14,22 ms | 14,00 ms | Cumple |
+| 500 / 500 | 19 734 | 0,00 % | 0,00 % | 35,48 ms | 36,00 ms | Cumple |
+| 1000 / 1000 | 30 532 | 0,00 % | 0,00 % | 469,36 ms | 469,00 ms | Cumple |
+| 2000 / 2000 | 32 137 | 7,40 % | 9,11 % | 956,03 ms | 10 001,00 ms | No cumple |
+
+El tiempo total del cliente registra también esperas de conexión. En 2000 usuarios, su p95 fue de 10 001 ms frente a 956 ms del p95 HTTP. Esta separación permite ver demoras que el tiempo HTTP no incluye. Hubo 2928 timeouts entre 32 137 peticiones iniciadas en el tramo estable. El total de todas las fases tuvo 7,40 % de errores.
+
+| Usuarios | CPU host máxima observada | CPU API respecto a un núcleo | Conexiones máximas observadas | RAM libre mínima | Timeouts estables |
+| --- | --- | --- | --- | --- | --- |
+| 100 | 20,83 % | 30,57 % | 100 | 13,92 GB | 0 |
+| 500 | 82,18 % | 71,98 % | 500 | 13,65 GB | 0 |
+| 1000 | 98,95 % | 105,79 % | 1000 | 13,29 GB | 0 |
+| 2000 | 99,75 % | 108,74 % | 1226 | 12,88 GB | 2928 |
+
+Los máximos de CPU y conexiones son máximos observados en muestras de cinco segundos, no un registro continuo. El runner tenía cuatro CPU. El host mostró picos cercanos al 100 % y no se activó la parada por falta de RAM. Esto es compatible con saturación de recursos del entorno compartido, pero no identifica por sí solo al componente responsable. La CPU de la API suma sus hilos y puede superar el 100 % de un núcleo.
+
+**Conclusión:** entre los niveles ensayados, 1000 usuarios cumplió y 2000 no cumplió. No se midió el límite exacto entre ambos ni se certifica capacidad de producción. Los resultados corresponden a este método, duración y entorno; el backend no se optimizó entre esta prueba y la anterior.
+
+[Reporte PDF](../recursos/carga-por-niveles.pdf) · [Reporte HTML](../recursos/carga-por-niveles.html) · [Evidencias originales](../evidencias/github-actions/niveles-47275705991/).
