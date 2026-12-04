@@ -80,3 +80,7 @@ La ejecución [46060101716](https://github.com/ademir-tec/Sprint01-MotoYa/action
 ## Prueba 6 ejecutada en GitHub
 
 Se ejecutó de forma independiente el workflow manual de carga. Su resultado y métricas se consultan en [GitHub Actions](11-github-actions.md#ejecución-independiente-de-la-carga-k6) y en [los archivos originales](../evidencias/github-actions/k6-47271936832/). No se mezclan con la muestra local del 27 de noviembre.
+
+## Medición progresiva con resultados por nivel
+
+Se completaron ensayos separados de 100, 500, 1000 y 2000 usuarios, conservando datos de todas las fases y del tramo estable. Los tres primeros cumplieron; 2000 no cumplió. [Consultar la tabla, gráficos y recursos](12-carga-por-niveles.md). No se reemplazan ni se mezclan los registros de ensayos anteriores.
