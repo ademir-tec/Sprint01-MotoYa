@@ -1,6 +1,11 @@
 # MotoYa | Sprint 02
 
-[![Pruebas del Sprint 02](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02.yml)
+[![Compilacion TypeScript](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-01-compilacion.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-01-compilacion.yml)
+[![Jest - reglas del negocio](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-02-jest.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-02-jest.yml)
+[![Cobertura del backend](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-03-cobertura.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-03-cobertura.yml)
+[![Pruebas unitarias previas](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-04-unitarias.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-04-unitarias.yml)
+[![Integracion y concurrencia](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-05-integracion.yml/badge.svg?branch=main)](https://github.com/ademir-tec/Sprint01-MotoYa/actions/workflows/sprint02-05-integracion.yml)
+
 
 ## Implementación y validación de la arquitectura de software
 
