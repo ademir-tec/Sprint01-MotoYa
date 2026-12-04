@@ -56,6 +56,37 @@ Las cinco verificaciones automáticas de esta configuración terminaron en **suc
 
 La carga k6 continúa como workflow manual y no se ejecutó en esta comprobación. Los identificadores, SHA y nombres de los artefactos están en [el registro de ejecuciones separadas](../evidencias/github-actions/ejecuciones-separadas.json).
 
+## Ejecución independiente de la carga k6
+
+[Abrir la prueba 6 en GitHub](https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271936832). Resultado del workflow: **failure**.
+
+La carga **se completó** dentro del runner de GitHub. Los resultados son independientes de los obtenidos en la laptop.
+
+| Medición | Resultado en GitHub |
+| --- | --- |
+| Usuarios virtuales máximos observados | 2 000 |
+| Peticiones completadas | 53 524 |
+| Peticiones por segundo, promedio | 442,75 |
+| Peticiones fallidas | 2 264 |
+| Errores HTTP | 4,2299 % |
+| Comprobaciones correctas | 95,770 % |
+| Tiempo promedio | 598,26 ms |
+| Mediana / p50 | 457,83 ms |
+| p95 | 853,55 ms |
+| Código de k6 | 99 |
+
+| Umbral | Resultado |
+| --- | --- |
+| p95 menor que 1500 ms | Cumplido |
+| Errores HTTP menores que 1 % | No cumplido |
+| Comprobaciones mayores que 99 % | No cumplido |
+
+El registro de esta ejecución contiene peticiones con `request timeout`. El p95 puede cumplir su meta mientras la tasa de errores no la cumple; deben interpretarse juntos. No se atribuye una causa específica a los timeouts sin un diagnóstico adicional.
+
+El p95 agrega todas las etapas del escenario; no es una medición aislada del tramo de 2000 usuarios. El generador, la API Express y los emuladores de Auth/Firestore comparten el runner: no se mide el autoescalado administrado de Cloud Functions. No se atribuyen las diferencias respecto a la laptop a una optimización del código sin un experimento comparable.
+
+[Ver evidencia de esta ejecución](../evidencias/github-actions/k6-47271936832/). Las métricas locales previas conservan su fecha y no se reemplazan con estos resultados.
+
 ## Historial de la configuración anterior
 
 La siguiente evidencia corresponde al workflow original agrupado, del 27 de noviembre. Se conserva como historial y no acredita por sí sola las ejecuciones de los nuevos workflows separados.
