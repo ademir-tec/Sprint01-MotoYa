@@ -24,7 +24,13 @@
 
 En este sprint llevé a código el recorrido de cotización y viaje, manteniendo el estilo cliente-servidor y el enfoque de Arquitectura Limpia definidos en el [Sprint 01](../README.md). Evalué reglas del negocio, permisos, concurrencia, consistencia financiera y tiempos de respuesta con herramientas distintas según el objetivo.
 
-## Resultado principal
+## Medición progresiva por niveles
+
+![Resultados progresivos](recursos/carga-por-niveles.png)
+
+Los ensayos de **100, 500 y 1000 usuarios cumplieron las metas**. El de **2000 usuarios no cumplió**: registró 9,11 % de errores en el tramo estable y 7,40 % en el total. El p95 total del cliente llegó a 10 segundos. [Consultar el método, recursos y evidencia](docs/12-carga-por-niveles.md).
+
+## Medición local anterior
 
 ![Resultado de la carga con k6](recursos/resultado-k6.png)
 
@@ -47,6 +53,7 @@ La prueba 6 también cuenta con una [ejecución independiente en GitHub](docs/11
 | 09 | [Hallazgos, incidentes y mejoras](docs/09-hallazgos-y-mejoras.md) |
 | 10 | [Guía de exposición](docs/10-guia-exposicion.md) |
 | 11 | [GitHub Actions: automatización y evidencias](docs/11-github-actions.md) |
+| 12 | [Medición progresiva de carga por niveles](docs/12-carga-por-niveles.md) |
 | Código | [Backend, pruebas y selección Flutter](implementacion/README.md) |
 | API | [OpenAPI](api/openapi.json) y [colección Postman](api/MotoYa-Sprint02.postman_collection.json) |
 | Cobertura | [Reporte HTML](recursos/cobertura/index.html) y [resumen JSON](evidencias/cobertura-resumen.json) |
