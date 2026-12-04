@@ -1,0 +1,29 @@
+{
+  "runId": 47271936832,
+  "url": "https://github.com/ademir-tec/Sprint01-MotoYa/actions/runs/47271936832",
+  "event": "workflow_dispatch",
+  "status": "completed",
+  "conclusion": "failure",
+  "headSha": "3b3be0097d5434b6a56fe1ee93e25a5e91f29dd0",
+  "startedAt": "2026-12-04T05:10:51Z",
+  "updatedAt": "2026-12-04T05:14:40Z",
+  "jobs": [
+    {
+      "id": 144836364720,
+      "name": "Carga k6 - hasta 2000 usuarios",
+      "status": "completed",
+      "conclusion": "failure",
+      "active": [],
+      "failed": [
+        "Ejecutar carga y conservar umbrales"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "sprint02-k6-47271936832",
+      "size": 29074,
+      "expired": false
+    }
+  ]
+}
